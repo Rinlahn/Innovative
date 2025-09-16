@@ -2,6 +2,7 @@ package com.example.innovative;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
 import android.util.Log;
 import android.view.View;
 import android.widget.ImageButton;
@@ -15,7 +16,7 @@ import androidx.core.view.WindowInsetsCompat;
 public class MainActivity extends AppCompatActivity {
 
     // Declare the button as a field (no initialisation yet)
-    private ImageButton logo;
+    private static int splashTimeout = 5000;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -23,25 +24,16 @@ public class MainActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
 
-        // Apply window‑inset padding (your existing code)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
-
-        // ----- NEW: initialise the button AFTER setContentView() -----
-        logo = findViewById(R.id.Mainbutton);
-
-        // Attach the click listener
-        logo.setOnClickListener(new View.OnClickListener() {
+        new Handler().postDelayed(new Runnable() {
             @Override
-            public void onClick(View v) {
-                Log.d("BUTTONS", "User tapped the logo button");
-                Intent intent = new Intent(MainActivity.this, landingPage.class);
-                startActivity(intent);
+            public void run() {
+                // This method will be executed once the timer is over
+                Intent i = new Intent(MainActivity.this, landingPage.class);
+                startActivity(i);
+                // close this activity
+                finish();
             }
+        }, splashTimeout);
 
-        });
+        };
     }
-}
