@@ -9,7 +9,7 @@
     tools:context=".MainActivity"
     android:background="@color/white">
 
-    <ImageButton
+    <ImageView
         android:id="@+id/Mainbutton"
         android:layout_width="376dp"
         android:layout_height="346dp"
@@ -17,6 +17,8 @@
         android:background="@color/white"
         android:contentDescription="string"
         />
+
+
 
 
 
