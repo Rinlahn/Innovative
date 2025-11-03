@@ -1,4 +1,8 @@
 <resources>
     <string name="app_name">Innovative</string>
     <string name="innovative">Innovative Trailers</string>
+    <string name="logo_description">Logo of the app</string>
+    <string name="trailerSales">Trailer Sales:</string>
+    <string name="email_us">Email Us</string>
+    <string name="rparker_email">RParker@ititrailers.com</string>
 </resources>

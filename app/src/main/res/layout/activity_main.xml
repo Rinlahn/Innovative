@@ -15,7 +15,12 @@
         android:layout_height="346dp"
         android:src="@drawable/logo"
         android:background="@color/white"
-        android:contentDescription="string"
+        android:contentDescription="@string/logo_description"
+
+
+
+
+
         />
 
 
